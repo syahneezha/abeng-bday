@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Ulang Tahun — Dark Blue Galaxy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #030612;
+      --bg-mid: #08122b;
+      --bg-card: rgba(9, 20, 48, 0.78);
+      --border-glow: rgba(125, 179, 255, 0.24);
+      --text-main: #eef4ff;
+      --text-muted: #9ab0d9;
+      --accent-blue: #68b0ff;
+      --accent-gold: #ffd479;
+      --accent-rose: #ff8fb1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(43, 108, 224, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(16, 61, 148, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(255, 212, 121, 0.08), transparent 55%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #04091a 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      cursor: none;
+    }
+
+    @media (hover: none) {
+      body {
+        cursor: auto;
+      }
+      #cursorRing,
+      #cursorDot {
+        display: none !important;
+      }
+    }
+
+    #skyCanvas,
+    #trailCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #skyCanvas {
+      z-index: 1;
+    }
+
+    #trailCanvas {
+      z-index: 40;
+    }
+
+    #cursorRing {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid rgba(104, 176, 255, 0.75);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 60;
+      transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      box-shadow: 0 0 18px rgba(104, 176, 255, 0.35);
+    }
+
+    #cursorDot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 61;
+      box-shadow: 0 0 10px var(--accent-gold);
+    }
+
+    body.cursor-active #cursorRing {
+      width: 48px;
+      height: 48px;
+      border-color: var(--accent-gold);
+      background: rgba(255, 212, 121, 0.1);
+    }
+
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(28, 76, 170, 0.28), rgba(3, 6, 18, 0.94) 72%);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splashScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: 36px 28px;
+      border-radius: 24px;
+      background: rgba(8, 18, 43, 0.85);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: rgba(104, 176, 255, 0.12);
+      border: 1px solid rgba(104, 176, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .splash-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .splash-card h1 em {
+      color: var(--accent-gold);
+      font-style: italic;
+    }
+
+    .splash-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .splash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button,
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:active,
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffffff 0%, #dceaff 100%);
+      color: #050c1f;
+      box-shadow: 0 10px 30px rgba(104, 176, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(104, 176, 255, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 31, 70, 0.8);
+      color: var(--text-main);
+      border-color: var(--border-glow);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(24, 48, 108, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 110px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 20px 34px;
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 6vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 span {
+      color: var(--accent-gold);
+      font-style: italic;
+    }
+
+    .meta-line {
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .letter-box {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: left;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      white-space: pre-line;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(125, 179, 255, 0.25);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(14px);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .constellation-stage {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 45%, rgba(36, 94, 204, 0.22), rgba(4, 9, 24, 0.92));
+      border: 1px solid rgba(125, 179, 255, 0.2);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .constellation-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .star-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(104, 176, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 22px rgba(104, 176, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .star-node.active {
+      background: var(--accent-gold);
+      color: #060d1f;
+      border-color: #fff6d6;
+      box-shadow: 0 0 28px rgba(255, 212, 121, 0.9);
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+
+    .memory-detail {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(5, 13, 34, 0.82);
+      border: 1px solid rgba(125, 179, 255, 0.2);
+    }
+
+    .memory-detail h4 {
+      color: var(--accent-gold);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .memory-detail p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .voucher-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 38, 88, 0.85), rgba(8, 18, 43, 0.95));
+      border: 1.5px dashed rgba(255, 212, 121, 0.55);
+      position: relative;
+    }
+
+    .voucher-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .voucher-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .stamp-badge {
+      display: none;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border: 2px solid var(--accent-rose);
+      color: var(--accent-rose);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transform: rotate(-4deg);
+    }
+
+    .stamp-badge.visible {
+      display: inline-block;
+    }
+
+    .player-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 35;
+      width: min(360px, calc(100vw - 36px));
+      background: rgba(7, 16, 40, 0.92);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 14px 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .track-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .track-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .yt-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(125, 179, 255, 0.2);
+      background: #030612;
+    }
+
+    .yt-wrap iframe {
+      width: 100%;
+      height: 118px;
+      border: 0;
+      display: block;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 15, 0.65);
+      z-index: 45;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    #editorDrawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: min(390px, 94vw);
+      background: #07122c;
+      border-right: 1px solid var(--border-glow);
+      z-index: 46;
+      padding: 22px 18px 40px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.28s ease;
+    }
+
+    #editorDrawer.open {
+      transform: translateX(0);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(125, 179, 255, 0.25);
+      background: rgba(3, 7, 20, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .field textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas"></canvas>
+  <canvas id="trailCanvas"></canvas>
+  <div id="cursorRing"></div>
+  <div id="cursorDot"></div>
+
+  <section id="splashScreen">
+    <div class="splash-card">
+      <div class="pill-tag">Transmisi Langit Malam</div>
+      <h1>Sebuah Orbit Kecil Untuk <em id="splashName">Raka</em></h1>
+      <p>Nyalakan suara perangkatmu untuk mendengarkan <strong>Hanya Untukmu — Ten2Five</strong> dan membaca pesan serta peta bintang di dalamnya.</p>
+      <div class="splash-actions">
+        <button type="button" id="btnEnterMusic" class="btn-primary">Masuk ke Orbit &bull; Putar Lagu</button>
+        <button type="button" id="btnEnterSilent" class="btn-secondary">Buka Tanpa Musik</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="editorDrawer" aria-label="Editor Ucapan">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+      <h3 style="font-size:1.05rem;">Edit Isi Ucapan</h3>
+      <button type="button" id="btnCloseDrawer" class="btn-secondary" style="padding:7px 14px; font-size:0.8rem;">Tutup</button>
+    </div>
+
+    <div class="field">
+      <label for="inputName">Nama Dia</label>
+      <input id="inputName" type="text" />
+    </div>
+    <div class="field">
+      <label for="inputAge">Edisi / Umur</label>
+      <input id="inputAge" type="text" />
+    </div>
+    <div class="field">
+      <label for="inputDate">Tanggal</label>
+      <input id="inputDate" type="text" />
+    </div>
+    <div class="field">
+      <label for="inputSender">Dari Siapa</label>
+      <input id="inputSender" type="text" />
+    </div>
+    <div class="field">
+      <label for="inputLetter">Pesan Ucapan</label>
+      <textarea id="inputLetter"></textarea>
+    </div>
+    <div class="field">
+      <label for="inputVoucher">Isi Voucher Ulang Tahun</label>
+      <input id="inputVoucher" type="text" />
+    </div>
+    <div class="field">
+      <label for="inputMp3">Atau Pakai File Lagu MP3 Lokal (opsional)</label>
+      <input id="inputMp3" type="file" accept="audio/*" />
+      <small style="color:var(--text-muted); font-size:0.74rem; display:block; margin-top:5px;">
+        Jika dipilih, lagu MP3 lokal akan diputar menggantikan embed YouTube.
+      </small>
+    </div>
+    <button type="button" id="btnApplyEdits" class="btn-primary" style="width:100%;">Simpan Perubahan</button>
+  </aside>
+
+  <main class="app-shell">
+    <div class="top-bar">
+      <button type="button" id="btnOpenDrawer" class="btn-secondary">Edit Isi Ucapan</button>
+      <button type="button" id="btnDownloadHtml" class="btn-primary">Download File HTML</button>
+    </div>
+
+    <header class="hero">
+      <div class="meta-line" id="heroMeta">EDISI KE-22 &bull; 10 DESEMBER 2026</div>
+      <h2>Selamat Ulang Tahun, <span id="heroName">Raka</span></h2>
+      <div class="letter-box" id="heroLetter"></div>
+      <div style="margin-top:18px; color:var(--accent-blue); font-size:0.9rem;" id="heroSender">— Dari Aku</div>
+    </header>
+
+    <section class="section-card">
+      <h3 class="section-title">Peta Rasi Bintang Kenangan</h3>
+      <p class="section-sub">Klik setiap titik bintang untuk membuka cerita kecil di baliknya.</p>
+
+      <div class="constellation-stage" id="constellationStage">
+        <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline
+            fill="none"
+            stroke="rgba(125, 179, 255, 0.35)"
+            stroke-width="0.45"
+            stroke-dasharray="1.2,1.2"
+            points="18,66 40,34 66,54 84,26"
+          />
+        </svg>
+      </div>
+
+      <div class="memory-detail" id="memoryDetail">
+        <h4 id="memoryTitle">Pilih Bintang</h4>
+        <p id="memoryText">Klik salah satu titik bintang di atas.</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-title">Voucher Spesial Ulang Tahun</h3>
+      <p class="section-sub">Satu tiket yang bisa kamu tukarkan kapan saja.</p>
+
+      <div class="voucher-card">
+        <div>
+          <div class="voucher-label">Edisi Terbatas</div>
+          <div class="voucher-text" id="voucherText">1x Bebas Pilih Tempat Makan &amp; Ngopi (Aku yang Traktir)</div>
+          <div class="stamp-badge" id="voucherStamp">SUDAH DIKLAIM</div>
+        </div>
+        <button type="button" id="btnClaimVoucher" class="btn-primary">Klaim Voucher</button>
+      </div>
+    </section>
+
+    <p class="footer-note">Geser kursor atau sentuh layar untuk menebarkan jejak bintang.</p>
+  </main>
+
+  <div class="player-dock">
+    <div class="player-top">
+      <div>
+        <div class="track-title" id="trackTitle">Hanya Untukmu — Ten2Five</div>
+        <div class="track-sub" id="trackStatus">Siap diputar</div>
+      </div>
+      <button type="button" id="btnToggleAudio" class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;">Putar</button>
+    </div>
+    <audio id="localAudio" preload="metadata"></audio>
+    <div class="yt-wrap" id="ytContainer">
+      <iframe
+        id="ytFrame"
+        src="https://www.youtube.com/embed/Qqj3cjw5uGo?enablejsapi=1&rel=0"
+        title="Ten2Five - Hanya Untukmu"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      name: "Raka",
+      age: "EDISI KE-22",
+      date: "10 DESEMBER 2026",
+      sender: "— Dari yang selalu dukung kamu",
+      letter: "Selamat ulang tahun ya.\n\nMakasih sudah bertahan sejauh ini, sudah berusaha keras di banyak hal, dan tetap jadi pribadi yang hangat buat cerita-cerita kita.\n\nSemoga tahun ini penuh kabar baik, kesehatan, dan langkah yang makin ringan.",
+      voucher: "1x Bebas Pilih Tempat Makan & Ngopi (Aku yang Traktir)",
+      memories: [
+        { x: 18, y: 66, label: "01", title: "Awal Cerita", text: "Dari obrolan random yang awalnya biasa aja sampai jadi bagian hari yang paling ditunggu." },
+        { x: 40, y: 34, label: "02", title: "Lagu Ini", text: "Setiap dengar intro dan reff lagu ini, suasananya selalu terasa pas buat momen kita." },
+        { x: 66, y: 54, label: "03", title: "Fase Sibuk & Capek", text: "Saat hari-hari lagi padat dan kepala penuh, kita tetap saling ingetin buat tarik napas." },
+        { x: 84, y: 26, label: "04", title: "Orbit Baru Tahun Ini", text: "Semoga makin banyak hal seru yang tercapai dan tetap jalan bareng pelan-pelan." }
+      ]
+    };
+
+    let state = {
+      ...defaultConfig,
+      memories: defaultConfig.memories.map((m) => ({ ...m })),
+      activeMemory: 0,
+      voucherClaimed: false,
+      localAudioUrl: "",
+      isPlaying: false,
+      fallbackTimer: null,
+      audioCtx: null
+    };
+
+    const splashEl = document.getElementById("splashScreen");
+    const drawerEl = document.getElementById("editorDrawer");
+    const backdropEl = document.getElementById("drawerBackdrop");
+    const localAudioEl = document.getElementById("localAudio");
+    const ytFrameEl = document.getElementById("ytFrame");
+    const ytContainerEl = document.getElementById("ytContainer");
+    const trackStatusEl = document.getElementById("trackStatus");
+    const btnToggleAudioEl = document.getElementById("btnToggleAudio");
+
+    function renderAll() {
+      document.getElementById("splashName").textContent = state.name || "Kamu";
+      document.getElementById("heroName").textContent = state.name || "Kamu";
+      document.getElementById("heroMeta").textContent = `${state.age} • ${state.date}`;
+      document.getElementById("heroLetter").textContent = state.letter;
+      document.getElementById("heroSender").textContent = state.sender;
+      document.getElementById("voucherText").textContent = state.voucher;
+
+      const stampEl = document.getElementById("voucherStamp");
+      const claimBtn = document.getElementById("btnClaimVoucher");
+      if (state.voucherClaimed) {
+        stampEl.classList.add("visible");
+        claimBtn.textContent = "Sudah Diklaim";
+      } else {
+        stampEl.classList.remove("visible");
+        claimBtn.textContent = "Klaim Voucher";
+      }
+
+      renderConstellation();
+    }
+
+    function renderConstellation() {
+      const stage = document.getElementById("constellationStage");
+      stage.querySelectorAll(".star-node").forEach((el) => el.remove());
+
+      state.memories.forEach((mem, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-node" + (idx === state.activeMemory ? " active" : "");
+        btn.style.left = `${mem.x}%`;
+        btn.style.top = `${mem.y}%`;
+        btn.textContent = mem.label;
+        btn.addEventListener("click", () => {
+          state.activeMemory = idx;
+          playChime(523.25 + idx * 90);
+          renderConstellation();
+        });
+        stage.appendChild(btn);
+      });
+
+      const active = state.memories[state.activeMemory] || state.memories[0];
+      document.getElementById("memoryTitle").textContent = active ? active.title : "";
+      document.getElementById("memoryText").textContent = active ? active.text : "";
+    }
+
+    function syncFormFields() {
+      document.getElementById("inputName").value = state.name;
+      document.getElementById("inputAge").value = state.age;
+      document.getElementById("inputDate").value = state.date;
+      document.getElementById("inputSender").value = state.sender;
+      document.getElementById("inputLetter").value = state.letter;
+      document.getElementById("inputVoucher").value = state.voucher;
+    }
+
+    function openDrawer() {
+      syncFormFields();
+      drawerEl.classList.add("open");
+      backdropEl.classList.add("open");
+    }
+
+    function closeDrawer() {
+      drawerEl.classList.remove("open");
+      backdropEl.classList.remove("open");
+    }
+
+    function playChime(freq = 659.25) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+        if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, state.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start();
+        osc.stop(state.audioCtx.currentTime + 0.36);
+      } catch (_) {}
+    }
+
+    function startFallbackMelody() {
+      stopFallbackMelody();
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+        if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+
+        // Melodi pembuka "Hanya Untukmu - Ten2Five" (inikah rasanya bila ku sedang jatuh cinta...)
+        const notes = [
+          { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.45 }, { f: 493.88, d: 0.65 }, { f: 392.00, d: 0.5 },
+          { f: 329.63, d: 0.45 }, { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.85 },
+          { f: 493.88, d: 0.45 }, { f: 587.33, d: 0.45 }, { f: 659.25, d: 0.75 }, { f: 587.33, d: 0.55 },
+          { f: 493.88, d: 0.50 }, { f: 440.00, d: 0.90 }
+        ];
+        let step = 0;
+
+        const playStep = () => {
+          if (!state.isPlaying) return;
+          const n = notes[step % notes.length];
+          const now = state.audioCtx.currentTime;
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + n.d);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + n.d + 0.02);
+          step += 1;
+          state.fallbackTimer = setTimeout(playStep, n.d * 1000);
+        };
+
+        playStep();
+      } catch (_) {}
+    }
+
+    function stopFallbackMelody() {
+      if (state.fallbackTimer) {
+        clearTimeout(state.fallbackTimer);
+        state.fallbackTimer = null;
+      }
+    }
+
+    function sendYtCommand(func) {
+      if (!ytFrameEl || !ytFrameEl.contentWindow) return;
+      ytFrameEl.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+    }
+
+    function playMusic() {
+      state.isPlaying = true;
+      btnToggleAudioEl.textContent = "Jeda";
+
+      if (state.localAudioUrl) {
+        ytContainerEl.style.display = "none";
+        localAudioEl.src = state.localAudioUrl;
+        localAudioEl.play().then(() => {
+          trackStatusEl.textContent = "Memutar file audio lokal";
+        }).catch(() => {
+          trackStatusEl.textContent = "Memutar melodi cadangan";
+          startFallbackMelody();
+        });
+        return;
+      }
+
+      ytContainerEl.style.display = "block";
+      ytFrameEl.src = "https://www.youtube.com/embed/Qqj3cjw5uGo?autoplay=1&enablejsapi=1&rel=0";
+      trackStatusEl.textContent = "Memutar dari YouTube...";
+      setTimeout(() => sendYtCommand("playVideo"), 400);
+
+      // Cadangan bila protokol file:// atau iframe memblokir pemutaran YouTube
+      if (window.location.protocol === "file:") {
+        trackStatusEl.textContent = "Mode file lokal • Melodi cadangan aktif";
+        startFallbackMelody();
+      }
+    }
+
+    function pauseMusic() {
+      state.isPlaying = false;
+      btnToggleAudioEl.textContent = "Putar";
+      trackStatusEl.textContent = "Dijeda";
+      localAudioEl.pause();
+      sendYtCommand("pauseVideo");
+      stopFallbackMelody();
+    }
+
+    function enterExperience(withMusic) {
+      splashEl.classList.add("hidden");
+      if (withMusic) {
+        playMusic();
+      } else {
+        pauseMusic();
+        trackStatusEl.textContent = "Dibuka tanpa musik";
+      }
+    }
+
+    function downloadHtmlFile() {
+      const cleanDoc = document.documentElement.cloneNode(true);
+      const drawer = cleanDoc.querySelector("#editorDrawer");
+      const backdrop = cleanDoc.querySelector("#drawerBackdrop");
+      const openBtn = cleanDoc.querySelector("#btnOpenDrawer");
+      const dlBtn = cleanDoc.querySelector("#btnDownloadHtml");
+      if (drawer) drawer.remove();
+      if (backdrop) backdrop.remove();
+      if (openBtn) openBtn.remove();
+      if (dlBtn) dlBtn.remove();
+
+      const serialized = "<!DOCTYPE html>\n" + cleanDoc.outerHTML;
+      const blob = new Blob([serialized], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const slug = (state.name || "ultah").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      a.href = url;
+      a.download = `orbit-ultah-${slug}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Event Listeners
+    document.getElementById("btnEnterMusic").addEventListener("click", () => enterExperience(true));
+    document.getElementById("btnEnterSilent").addEventListener("click", () => enterExperience(false));
+    document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+    backdropEl.addEventListener("click", closeDrawer);
+    document.getElementById("btnDownloadHtml").addEventListener("click", downloadHtmlFile);
+
+    document.getElementById("btnApplyEdits").addEventListener("click", () => {
+      state.name = document.getElementById("inputName").value.trim() || defaultConfig.name;
+      state.age = document.getElementById("inputAge").value.trim() || defaultConfig.age;
+      state.date = document.getElementById("inputDate").value.trim() || defaultConfig.date;
+      state.sender = document.getElementById("inputSender").value.trim() || defaultConfig.sender;
+      state.letter = document.getElementById("inputLetter").value || defaultConfig.letter;
+      state.voucher = document.getElementById("inputVoucher").value.trim() || defaultConfig.voucher;
+      renderAll();
+      closeDrawer();
+    });
+
+    document.getElementById("inputMp3").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.localAudioUrl = URL.createObjectURL(file);
+      document.getElementById("trackTitle").textContent = file.name;
+      if (state.isPlaying) playMusic();
+    });
+
+    btnToggleAudioEl.addEventListener("click", () => {
+      if (state.isPlaying) pauseMusic();
+      else playMusic();
+    });
+
+    document.getElementById("btnClaimVoucher").addEventListener("click", () => {
+      state.voucherClaimed = !state.voucherClaimed;
+      playChime(state.voucherClaimed ? 783.99 : 440);
+      renderAll();
+    });
+
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest("button, a, input, textarea")) {
+        document.body.classList.add("cursor-active");
+      }
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest("button, a, input, textarea")) {
+        document.body.classList.remove("cursor-active");
+      }
+    });
+
+    // Animasi Langit Bintang & Jejak Kursor
+    const skyCanvas = document.getElementById("skyCanvas");
+    const skyCtx = skyCanvas.getContext("2d");
+    const trailCanvas = document.getElementById("trailCanvas");
+    const trailCtx = trailCanvas.getContext("2d");
+    const cursorRing = document.getElementById("cursorRing");
+    const cursorDot = document.getElementById("cursorDot");
+
+    let stars = [];
+    let shootingStars = [];
+    let sparkles = [];
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      [skyCanvas, trailCanvas].forEach((c) => {
+        c.width = w * dpr;
+        c.height = h * dpr;
+        const ctx = c.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.7 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.008
+      }));
+    }
+
+    function spawnSparkle(x, y, burst = false) {
+      const count = burst ? 14 : 2;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = burst ? Math.random() * 2.6 + 0.6 : Math.random() * 0.9 + 0.2;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.35,
+          life: 1,
+          decay: burst ? 0.025 : 0.032,
+          size: Math.random() * 3.2 + 1.4,
+          color: Math.random() > 0.45 ? "#ffd479" : "#7dc0ff"
+        });
+      }
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      cursorRing.style.left = `${e.clientX}px`;
+      cursorRing.style.top = `${e.clientY}px`;
+      cursorDot.style.left = `${e.clientX}px`;
+      cursorDot.style.top = `${e.clientY}px`;
+      spawnSparkle(e.clientX, e.clientY, false);
+    });
+
+    window.addEventListener("pointerdown", (e) => {
+      spawnSparkle(e.clientX, e.clientY, true);
+    });
+
+    function loopAnimations() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      skyCtx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        s.phase += s.speed;
+        const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        skyCtx.fillStyle = `rgba(220, 236, 255, ${alpha.toFixed(2)})`;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+
+      if (Math.random() < 0.005 && shootingStars.length < 3) {
+        shootingStars.push({
+          x: Math.random() * w * 0.75,
+          y: Math.random() * h * 0.35,
+          vx: 7 + Math.random() * 4,
+          vy: 3.5 + Math.random() * 2,
+          life: 1
+        });
+      }
+
+      shootingStars = shootingStars.filter((st) => {
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.022;
+        if (st.life <= 0) return false;
+
+        const grad = skyCtx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+        grad.addColorStop(0, `rgba(255, 224, 150, ${st.life})`);
+        grad.addColorStop(1, "rgba(104, 176, 255, 0)");
+        skyCtx.strokeStyle = grad;
+        skyCtx.lineWidth = 2;
+        skyCtx.beginPath();
+        skyCtx.moveTo(st.x, st.y);
+        skyCtx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+        skyCtx.stroke();
+        return true;
+      });
+
+      trailCtx.clearRect(0, 0, w, h);
+      sparkles = sparkles.filter((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) return false;
+        trailCtx.globalAlpha = Math.max(0, p.life);
+        trailCtx.fillStyle = p.color;
+        trailCtx.beginPath();
+        trailCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+        trailCtx.fill();
+        return true;
+      });
+      trailCtx.globalAlpha = 1;
+
+      requestAnimationFrame(loopAnimations);
+    }
+
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+    renderAll();
+    loopAnimations();
+  </script>
+</body>
+</html>

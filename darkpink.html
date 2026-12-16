@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Rose Birthday — Dark Pink Galaxy</title>
+  <style>
+    :root {
+      --bg-void: #09040e;
+      --bg-nebula: #160922;
+      --bg-surface: rgba(25, 11, 36, 0.88);
+      --border-pink: rgba(244, 143, 184, 0.32);
+      --border-lilac: rgba(196, 155, 255, 0.22);
+      --text-ivory: #fdf2f7;
+      --text-muted: #d4b4c6;
+      --pink-neon: #f48fb8;
+      --pink-bright: #ffc2dc;
+      --lilac-glow: #c49bff;
+      --gold-spark: #ffe09e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(232, 74, 142, 0.26), transparent 44%),
+        radial-gradient(circle at 84% 20%, rgba(139, 76, 224, 0.28), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(244, 143, 184, 0.14), transparent 52%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(244, 143, 184, 0.03) 0px,
+          rgba(244, 143, 184, 0.03) 1px,
+          transparent 1px,
+          transparent 26px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(196, 155, 255, 0.03) 0px,
+          rgba(196, 155, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 26px
+        ),
+        linear-gradient(170deg, #09040e 0%, #160922 52%, #0c0513 100%);
+      color: var(--text-ivory);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover: none) {
+      body { cursor: auto; }
+      #cursorRing, #cursorDot { display: none !important; }
+    }
+
+    .bunting-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      z-index: 28;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bunting-bar svg {
+      width: 100%;
+      height: 54px;
+      display: block;
+      animation: buntingSway 4.2s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    @keyframes buntingSway {
+      0% { transform: translateY(0px) rotate(-0.4deg); }
+      100% { transform: translateY(3px) rotate(0.4deg); }
+    }
+
+    #skyCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #skyCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 55; }
+
+    #cursorRing {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 143, 184, 0.85);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 65;
+      transition: width 0.16s ease, height 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 0 18px rgba(244, 143, 184, 0.35);
+    }
+
+    #cursorDot {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-spark);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 66;
+      box-shadow: 0 0 10px var(--gold-spark);
+    }
+
+    body.cursor-hover #cursorRing {
+      width: 48px;
+      height: 48px;
+      border-color: var(--lilac-glow);
+    }
+
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #09040e;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(232, 74, 142, 0.28), transparent 60%),
+        radial-gradient(circle at 80% 75%, rgba(139, 76, 224, 0.25), transparent 55%),
+        linear-gradient(175deg, #09040e 0%, #170a24 55%, #09040e 100%);
+    }
+
+    .splash-box {
+      max-width: 740px;
+      width: 100%;
+      background: #140820;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 28px;
+      padding: 46px 40px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(244, 143, 184, 0.12);
+    }
+
+    .gift-stage {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      position: relative;
+      cursor: pointer;
+      animation: giftFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-2deg); }
+      75% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 20px;
+      left: 12px;
+      width: 96px;
+      height: 24px;
+      background: linear-gradient(135deg, #ff85b8, #d9468f);
+      border-radius: 7px;
+      border: 1px solid #ffd6e8;
+      z-index: 3;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 100%;
+      background: var(--gold-spark);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: var(--gold-spark);
+      z-index: 4;
+      transition: transform 0.55s ease, opacity 0.4s ease;
+    }
+
+    .gift-base {
+      position: absolute;
+      top: 44px;
+      left: 18px;
+      width: 84px;
+      height: 66px;
+      background: linear-gradient(160deg, #b83278, #6b1d5c);
+      border-radius: 0 0 12px 12px;
+      border: 1px solid rgba(255, 194, 220, 0.5);
+      z-index: 2;
+    }
+
+    .gift-base::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 100%;
+      background: var(--gold-spark);
+    }
+
+    .gift-stage.opened .gift-lid {
+      transform: translateY(-28px) rotate(-14deg);
+    }
+
+    .gift-stage.opened .gift-bow {
+      transform: translate(-50%, -32px) rotate(-14deg);
+    }
+
+    .eyebrow {
+      font-family: Consolas, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink-neon);
+      margin-bottom: 12px;
+    }
+
+    .splash-box h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .splash-box h1 em {
+      color: var(--pink-bright);
+      font-style: italic;
+    }
+
+    .splash-box p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.68;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff9ec7 0%, #e05697 100%);
+      color: #160612;
+      box-shadow: 0 10px 26px rgba(244, 143, 184, 0.3);
+    }
+
+    .btn-pink:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: rgba(34, 15, 48, 0.9);
+      color: var(--text-ivory);
+      border-color: var(--border-pink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pink-bright);
+      transform: translateY(-2px);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 58px 18px 150px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-lilac);
+      margin-bottom: 18px;
+    }
+
+    .brand-code {
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--pink-neon);
+      letter-spacing: 0.12em;
+    }
+
+    .index-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .index-btn {
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      background: rgba(25, 11, 36, 0.88);
+      color: var(--text-muted);
+      border-color: var(--border-lilac);
+    }
+
+    .index-btn.active {
+      background: rgba(244, 143, 184, 0.2);
+      color: var(--pink-bright);
+      border-color: var(--border-pink);
+    }
+
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-pink);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+      animation: panelReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-lilac);
+    }
+
+    .section-num {
+      font-family: Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--lilac-glow);
+      letter-spacing: 0.14em;
+    }
+
+    .section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .section-title em {
+      color: var(--pink-bright);
+      font-style: italic;
+    }
+
+    .section-note {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .letter-text {
+      white-space: pre-line;
+      line-height: 1.85;
+      font-size: 0.96rem;
+      color: var(--text-ivory);
+      max-width: 68ch;
+    }
+
+    .sign-line {
+      margin-top: 18px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      color: var(--pink-neon);
+      font-size: 1rem;
+    }
+
+    .surprise-banner {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(244, 143, 184, 0.14), rgba(196, 155, 255, 0.14));
+      border: 1px dashed var(--border-pink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .surprise-reveal {
+      display: none;
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-lilac);
+      color: var(--gold-spark);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .surprise-reveal.open {
+      display: block;
+      animation: panelReveal 0.45s ease both;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(16, 7, 24, 0.9);
+      border: 1px solid var(--border-lilac);
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--pink-bright);
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: rgba(16, 7, 24, 0.92);
+      border: 1px solid var(--border-lilac);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-pink);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0e0516;
+      border: 1px dashed var(--border-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .photo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-empty {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .photo-tag {
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--pink-neon);
+    }
+
+    .photo-cap {
+      font-size: 0.86rem;
+      color: var(--text-ivory);
+      line-height: 1.45;
+    }
+
+    .game-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .game-hud {
+      font-family: Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--pink-bright);
+      display: flex;
+      gap: 16px;
+    }
+
+    #gameBoard {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(232, 74, 142, 0.16), #0c0513 82%);
+      border: 1px solid var(--border-pink);
+      margin-bottom: 12px;
+    }
+
+    .target-orb {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      background: rgba(244, 143, 184, 0.2);
+      border: 1.5px solid var(--pink-bright);
+      color: var(--pink-bright);
+    }
+
+    .target-orb.rare {
+      background: rgba(196, 155, 255, 0.26);
+      border-color: var(--gold-spark);
+      color: var(--gold-spark);
+    }
+
+    .pass-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .vip-card {
+      border-radius: 20px;
+      padding: 22px;
+      background: linear-gradient(155deg, rgba(45, 16, 56, 0.95), rgba(20, 8, 30, 0.98));
+      border: 1.5px dashed var(--border-pink);
+    }
+
+    .receipt-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: #fdf5f9;
+      color: #261220;
+      font-family: Consolas, monospace;
+      border-top: 6px dashed #261220;
+      border-bottom: 6px dashed #261220;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin: 10px 0;
+    }
+
+    .claimed-tag {
+      display: none;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-spark);
+      color: var(--gold-spark);
+      font-family: Consolas, monospace;
+      font-size: 0.74rem;
+    }
+
+    .claimed-tag.show { display: inline-block; }
+
+    .candle-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(16, 7, 24, 0.9);
+      border: 1px solid var(--border-lilac);
+      margin-bottom: 18px;
+    }
+
+    .candle-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .candle-item {
+      width: 36px;
+      height: 44px;
+      padding: 0;
+      border-radius: 10px;
+      background: rgba(244, 143, 184, 0.2);
+      border: 1px solid var(--border-pink);
+      font-size: 1rem;
+    }
+
+    .candle-item.off {
+      opacity: 0.35;
+      background: rgba(24, 12, 34, 0.7);
+      border-color: var(--border-lilac);
+    }
+
+    .wish-items {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .wish-row {
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(16, 7, 24, 0.9);
+      border: 1px solid var(--border-lilac);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wish-row small {
+      display: block;
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--pink-neon);
+      margin-bottom: 4px;
+    }
+
+    .music-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 35;
+      width: min(350px, calc(100vw - 32px));
+      background: rgba(22, 9, 32, 0.96);
+      border: 1px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 13px 15px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .music-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .yt-box {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-lilac);
+    }
+
+    .yt-box iframe {
+      width: 100%;
+      height: 102px;
+      border: 0;
+      display: block;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 10, 0.75);
+      z-index: 45;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    #drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: min(400px, 95vw);
+      background: #160922;
+      border-right: 1px solid var(--border-pink);
+      z-index: 46;
+      padding: 20px 18px 44px;
+      overflow-y: auto;
+      display: none;
+    }
+    #drawer.open { display: block; }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-lilac);
+      background: #0c0513;
+      color: var(--text-ivory);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+  </style>
+</head>
+<body>
+    
+  <canvas id="skyCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="cursorRing"></div>
+  <div id="cursorDot"></div>
+
+  <section id="splashScreen">
+    <div class="splash-box">
+      <div class="gift-stage" id="splashGift" title="Klik kado untuk membuka!">
+        <div class="gift-bow">&#10047;</div>
+        <div class="gift-lid"></div>
+        <div class="gift-base"></div>
+      </div>
+      <div class="eyebrow">COSMIC ROSE CELEBRATION</div>
+      <h1>Selamat Ulang Tahun, <em id="splashName">Raka</em></h1>
+      <p>Klik kotak kado di atas atau tombol di bawah untuk membuka kejutan ulang tahunmu—ada rumbai pesta, taburan konfeti, 5 bingkai foto, mini game, tiket, dan iringan <strong>No. 1 Party Anthem — Arctic Monkeys</strong>.</p>
+      <div class="btn-row">
+        <button type="button" id="btnStartMusic" class="btn-pink">Buka Kado &amp; Putar Lagu</button>
+        <button type="button" id="btnStartQuiet" class="btn-outline">Masuk Tanpa Lagu</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 style="font-family:Georgia,serif; font-weight:normal; color:var(--pink-bright);">Edit Konten &amp; Kejutan</h3>
+      <button type="button" id="btnCloseDrawer" class="btn-outline" style="padding:6px 12px; font-size:0.78rem;">Tutup</button>
+    </div>
+    <div class="field">
+      <label for="fName">Nama</label>
+      <input id="fName" type="text" />
+    </div>
+    <div class="field">
+      <label for="fEdition">Edisi / Umur</label>
+      <input id="fEdition" type="text" />
+    </div>
+    <div class="field">
+      <label for="fDate">Tanggal</label>
+      <input id="fDate" type="text" />
+    </div>
+    <div class="field">
+      <label for="fSender">Penutup / Dari</label>
+      <input id="fSender" type="text" />
+    </div>
+    <div class="field">
+      <label for="fLetter">Isi Surat</label>
+      <textarea id="fLetter"></textarea>
+    </div>
+    <div class="field">
+      <label for="fSecret">Pesan di Dalam Kotak Kado Kejutan</label>
+      <textarea id="fSecret"></textarea>
+    </div>
+    <div class="field">
+      <label for="fPass">Isi Tiket Spesial</label>
+      <input id="fPass" type="text" />
+    </div>
+    <div class="field">
+      <label>Caption 5 Foto</label>
+      <input id="c0" type="text" style="margin-bottom:6px;" />
+      <input id="c1" type="text" style="margin-bottom:6px;" />
+      <input id="c2" type="text" style="margin-bottom:6px;" />
+      <input id="c3" type="text" style="margin-bottom:6px;" />
+      <input id="c4" type="text" />
+    </div>
+    <button type="button" id="btnSaveDrawer" class="btn-pink" style="width:100%;">Simpan Perubahan</button>
+  </aside>
+
+  <main class="shell">
+    <div class="topbar">
+      <div class="brand-code" id="headerCode">COSMIC ROSE // 2026</div>
+      <div class="btn-row">
+        <button type="button" id="btnConfetti" class="btn-outline">Tabur Konfeti</button>
+        <button type="button" id="btnOpenDrawer" class="btn-outline">Edit Teks</button>
+        <button type="button" id="btnExportHtml" class="btn-pink">Download File HTML</button>
+      </div>
+    </div>
+
+    <nav class="index-strip" aria-label="Navigasi Bagian">
+      <button type="button" class="index-btn active" data-sec="sec-letter">00. Surat &amp; Kado</button>
+      <button type="button" class="index-btn" data-sec="sec-photos">01. 5 Foto</button>
+      <button type="button" class="index-btn" data-sec="sec-game">02. Mini Game</button>
+      <button type="button" class="index-btn" data-sec="sec-pass">03. Tiket &amp; Struk</button>
+      <button type="button" class="index-btn" data-sec="sec-wish">04. Lilin &amp; Wish</button>
+    </nav>
+
+    <section class="panel" id="sec-letter">
+      <div class="section-head">
+        <h2 class="section-title">Selamat Ulang Tahun, <em id="heroName">Raka</em></h2>
+        <span class="section-num" id="heroMeta">EDISI KE-22 &bull; 10 DESEMBER 2026</span>
+      </div>
+      <div class="letter-text" id="heroLetter"></div>
+      <div class="sign-line" id="heroSender"></div>
+
+      <div class="surprise-banner">
+        <div>
+          <strong style="color:var(--pink-bright); display:block; margin-bottom:4px;">Ada Satu Kotak Kado Rahasia Buat Kamu</strong>
+          <span style="font-size:0.84rem; color:var(--text-muted);">Klik tombol di samping untuk membuka tutup kadonya dan melihat pesan spesial.</span>
+        </div>
+        <button type="button" id="btnOpenSecretGift" class="btn-pink">Buka Kotak Kado</button>
+        <div class="surprise-reveal" id="secretRevealBox"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val">01</div>
+          <div class="stat-lbl">Tahun Bertambah</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">05</div>
+          <div class="stat-lbl">Bingkai Kenangan</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statBest">0</div>
+          <div class="stat-lbl">Skor Game Terbaik</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statWishes">1</div>
+          <div class="stat-lbl">Wish Tercatat</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="sec-photos">
+      <div class="section-head">
+        <h3 class="section-title">Lima <em>Potret</em></h3>
+        <span class="section-num">01 // GALLERY</span>
+      </div>
+      <p class="section-note">Klik bingkai mana pun untuk memasukkan 5 foto pilihanmu. Semua foto akan ikut tertanam saat kamu klik Download File HTML.</p>
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+
+    <section class="panel" id="sec-game">
+      <div class="section-head">
+        <h3 class="section-title">Tangkap <em>Bintang &amp; Kado</em></h3>
+        <span class="section-num">02 // INTERACTION</span>
+      </div>
+      <p class="section-note">Klik bintang pink (+10) dan kado galaksi (+25) dalam 20 detik. Capai 50 poin untuk membuka bonus tiket dan hujan konfeti!</p>
+      <div class="game-top">
+        <div class="game-hud">
+          <span>SKOR: <strong id="gScore">0</strong></span>
+          <span>WAKTU: <strong id="gTime">20s</strong></span>
+          <span>TARGET: <strong>50</strong></span>
+        </div>
+        <button type="button" id="btnPlayGame" class="btn-pink">Mulai Ronde</button>
+      </div>
+      <div id="gameBoard"></div>
+      <p id="gStatus" class="section-note" style="margin-bottom:0;">Tekan "Mulai Ronde" untuk memulai.</p>
+    </section>
+
+    <section class="panel" id="sec-pass">
+      <div class="section-head">
+        <h3 class="section-title">Tiket &amp; <em>Struk</em></h3>
+        <span class="section-num">03 // PASS</span>
+      </div>
+      <div class="pass-split">
+        <div class="vip-card">
+          <div class="eyebrow" style="margin-bottom:8px;">GALAXY VIP PASS</div>
+          <h4 style="font-family:Georgia,serif; font-weight:normal; font-size:1.2rem; color:var(--pink-bright); margin-bottom:8px;">Tiket Pilihan Kamu</h4>
+          <p id="passText" class="section-note" style="margin-bottom:8px;"></p>
+          <p id="passBonus" style="font-family:Consolas,monospace; font-size:0.78rem; color:var(--gold-spark);"></p>
+          <div class="claimed-tag" id="passBadge">SUDAH DIKLAIM</div>
+          <div style="margin-top:14px;">
+            <button type="button" id="btnClaimPass" class="btn-pink">Klaim Tiket</button>
+          </div>
+        </div>
+
+        <div class="receipt-card">
+          <div style="text-align:center; border-bottom:1px dashed #4a233d; padding-bottom:10px;">
+            <strong>BIRTHDAY RECEIPT</strong>
+            <div style="font-size:0.72rem; color:#5e304f;" id="recMeta"></div>
+          </div>
+          <div class="receipt-line"><span>1x Tambah Usia</span><span>CONFIRMED</span></div>
+          <div class="receipt-line"><span>365x Hari Bahagia</span><span>OPEN</span></div>
+          <div class="receipt-line"><span>1x Doa &amp; Dukungan</span><span>INCLUDED</span></div>
+          <div style="border-top:1px dashed #4a233d; margin-top:10px; padding-top:10px; font-size:0.72rem; text-align:center;">
+            COSMIC ROSE EDITION // FOR YOU
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="sec-wish">
+      <div class="section-head">
+        <h3 class="section-title">Lilin &amp; <em>Wish</em></h3>
+        <span class="section-num">04 // WISHES</span>
+      </div>
+      <div class="candle-strip">
+        <span id="candleInfo" style="font-size:0.86rem; color:var(--text-muted);">Klik lilin untuk meniup dan memadamkannya.</span>
+        <div class="candle-list" id="candleList"></div>
+      </div>
+      <form id="wishForm">
+        <div class="field">
+          <label for="wCat">Kategori</label>
+          <select id="wCat">
+            <option value="Harapan Tahun Ini">Harapan Tahun Ini</option>
+            <option value="Rencana Bareng">Rencana Bareng</option>
+            <option value="Tempat / Kuliner">Tempat / Kuliner</option>
+            <option value="Catatan Pribadi">Catatan Pribadi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wInput">Tulis Wish</label>
+          <textarea id="wInput" placeholder="Tulis harapan atau rencana yang ingin kamu capai tahun ini..."></textarea>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <button type="submit" class="btn-pink">Simpan Wish</button>
+          <button type="button" id="btnCopyWish" class="btn-outline">Salin Semua Wish</button>
+        </div>
+      </form>
+      <div class="wish-items" id="wishItems"></div>
+    </section>
+  </main>
+
+  <div class="music-dock">
+    <div class="music-head">
+      <div>
+        <div style="font-size:0.86rem; font-weight:600; color:var(--pink-bright);">Hanya Untukmu - Ten2Five</div>
+        <div id="audioState" style="font-size:0.74rem; color:var(--text-muted);">Siap diputar</div>
+      </div>
+      <button type="button" id="btnAudioToggle" class="btn-outline" style="padding:7px 13px; font-size:0.78rem;">Putar</button>
+    </div>
+    <div class="yt-box">
+      <iframe
+        id="ytPlayer"
+        src="https://www.youtube.com/embed/Qqj3cjw5uGo?enablejsapi=1&rel=0"
+        title="Ten2Five - Hanya Untukmu"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const base = {
+        name: "Raka",
+        edition: "EDISI KE-22",
+        date: "10 DESEMBER 2026",
+        sender: "— Dari yang selalu merayakan setiap langkahmu",
+        letter: "Selamat ulang tahun ya.\n\nSemoga di usia yang baru ini harimu makin hangat, semua urusan dilancarkan, dan setiap hal baik yang sedang kamu kejar pelan-pelan datang menghampiri.\n\nSelamat menikmati perayaan kecil di galaksi pink ini—jangan lupa buka kadonya, isi fotonya, tiup lilinnya, dan tulis wish kamu sendiri.",
+        secretNote: "Kejutan spesial: Kamu berhak meminta 1 hal bebas hari ini tanpa penolakan—entah itu traktiran makanan favorit, ditemani jalan sore, atau wujudin rencana yang sudah lama tertunda!",
+        pass: "1x Bebas Pilih Tempat Makan, Ngopi, atau Waktu Santai Pilihan Kamu",
+        captions: [
+          "01 — Momen yang masih sering teringat",
+          "02 — Potret santai di sela hari sibuk",
+          "03 — Cerita kecil yang terasa pas",
+          "04 — Langkah yang dijalani pelan-pelan",
+          "05 — Awal dari bab tahun ini"
+        ]
+      };
+
+      const app = {
+        name: base.name,
+        edition: base.edition,
+        date: base.date,
+        sender: base.sender,
+        letter: base.letter,
+        secretNote: base.secretNote,
+        pass: base.pass,
+        photos: base.captions.map((cap) => ({ src: "", caption: cap })),
+        candles: [false, false, false, false, false],
+        wishes: [{ category: "Harapan Tahun Ini", text: "Sehat selalu dan lancar semua rencana tahun ini." }],
+        claimed: false,
+        secretOpened: false,
+        bestScore: 0,
+        playing: false
+      };
+
+      if (Array.isArray(window.__SAVED_PHOTOS__)) {
+        app.photos = window.__SAVED_PHOTOS__;
+      }
+
+      function esc(v) {
+        return String(v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      const skyCanvas = document.getElementById("skyCanvas");
+      const skyCtx = skyCanvas.getContext("2d");
+      const confCanvas = document.getElementById("confettiCanvas");
+      const confCtx = confCanvas.getContext("2d");
+      const ring = document.getElementById("cursorRing");
+      const dot = document.getElementById("cursorDot");
+
+      let stars = [];
+      let confettiPieces = [];
+      let sparks = [];
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        [skyCanvas, confCanvas].forEach((c) => {
+          c.width = w * dpr;
+          c.height = h * dpr;
+          c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+        stars = Array.from({ length: 95 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.7 + 0.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.024 + 0.008,
+          tint: Math.random() > 0.45 ? "255, 210, 232" : "215, 190, 255"
+        }));
+      }
+
+      function launchConfetti(originX, originY, amount) {
+        const colors = ["#ff85b8", "#ffc2dc", "#c49bff", "#ffe09e", "#ffffff", "#e05697"];
+        const cx = typeof originX === "number" ? originX : window.innerWidth * 0.5;
+        const cy = typeof originY === "number" ? originY : window.innerHeight * 0.35;
+        const total = amount || 75;
+
+        for (let i = 0; i < total; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 7 + 2.5;
+          confettiPieces.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            w: Math.random() * 8 + 5,
+            h: Math.random() * 5 + 3,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1,
+            decay: Math.random() * 0.008 + 0.007
+          });
+        }
+      }
+
+      function emitCursorSparks(x, y, burst) {
+        const count = burst ? 12 : 2;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = burst ? Math.random() * 2.4 + 0.6 : Math.random() * 0.8 + 0.2;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.25,
+            life: 1,
+            decay: burst ? 0.026 : 0.035,
+            r: Math.random() * 2.6 + 1.2,
+            color: Math.random() > 0.45 ? "#ff9ec7" : "#c49bff"
+          });
+        }
+      }
+
+      function renderPhotos() {
+        const grid = document.getElementById("photoGrid");
+        grid.innerHTML = "";
+        app.photos.forEach((p, i) => {
+          const card = document.createElement("div");
+          card.className = "photo-card";
+
+          const frame = document.createElement("div");
+          frame.className = "photo-frame";
+          if (p.src) {
+            const img = document.createElement("img");
+            img.src = p.src;
+            img.alt = "Foto " + (i + 1);
+            frame.appendChild(img);
+          } else {
+            const empty = document.createElement("div");
+            empty.className = "photo-empty";
+            empty.innerHTML = "<strong>Bingkai 0" + (i + 1) + "</strong><br/>Klik untuk pilih foto";
+            frame.appendChild(empty);
+          }
+
+          const picker = document.createElement("input");
+          picker.type = "file";
+          picker.accept = "image/*";
+          picker.style.display = "none";
+          picker.onchange = (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              app.photos[i].src = reader.result;
+              renderPhotos();
+              launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.4, 35);
+            };
+            reader.readAsDataURL(file);
+          };
+
+          frame.onclick = () => picker.click();
+
+          const tag = document.createElement("div");
+          tag.className = "photo-tag";
+          tag.textContent = "COSMIC FRAME // 0" + (i + 1);
+
+          const cap = document.createElement("div");
+          cap.className = "photo-cap";
+          cap.textContent = p.caption;
+
+          card.appendChild(frame);
+          card.appendChild(picker);
+          card.appendChild(tag);
+          card.appendChild(cap);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderCandles() {
+        const list = document.getElementById("candleList");
+        list.innerHTML = "";
+        app.candles.forEach((done, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "candle-item" + (done ? " off" : "");
+          btn.textContent = done ? "💨" : "🕯️";
+          btn.onclick = (ev) => {
+            app.candles[idx] = !app.candles[idx];
+            renderCandles();
+            if (app.candles.every(Boolean)) {
+              launchConfetti(ev.clientX, ev.clientY, 95);
+            }
+          };
+          list.appendChild(btn);
+        });
+        const rem = app.candles.filter((c) => !c).length;
+        document.getElementById("candleInfo").textContent = rem === 0
+          ? "Yeay! Semua lilin sudah padam — tulis wish terbaikmu di bawah."
+          : "Sisa " + rem + " lilin menyala — klik satu per satu untuk meniupnya.";
+      }
+
+      function renderWishes() {
+        const wrap = document.getElementById("wishItems");
+        wrap.innerHTML = "";
+        app.wishes.forEach((w, idx) => {
+          const row = document.createElement("div");
+          row.className = "wish-row";
+          row.innerHTML = "<div><small>" + esc(w.category) + "</small><div>" + esc(w.text) + "</div></div>";
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn-outline";
+          del.style.padding = "5px 10px";
+          del.style.fontSize = "0.74rem";
+          del.textContent = "Hapus";
+          del.onclick = () => {
+            app.wishes.splice(idx, 1);
+            renderAll();
+          };
+          row.appendChild(del);
+          wrap.appendChild(row);
+        });
+        document.getElementById("statWishes").textContent = String(app.wishes.length);
+      }
+
+      function renderAll() {
+        document.getElementById("splashName").textContent = app.name;
+        document.getElementById("heroName").textContent = app.name;
+        document.getElementById("heroMeta").textContent = app.edition + " • " + app.date;
+        document.getElementById("headerCode").textContent = app.edition + " // " + app.date;
+        document.getElementById("heroLetter").textContent = app.letter;
+        document.getElementById("heroSender").textContent = app.sender;
+        document.getElementById("secretRevealBox").textContent = app.secretNote;
+        document.getElementById("passText").textContent = app.pass;
+        document.getElementById("recMeta").textContent = app.name + " • " + app.date;
+        document.getElementById("statBest").textContent = String(app.bestScore);
+
+        document.getElementById("passBonus").textContent = app.bestScore >= 50
+          ? "Bonus Game Terbuka: Skor terbaik " + app.bestScore + " (ekstra 1x permintaan spesial)."
+          : "Bonus Game: Skor terbaik " + app.bestScore + "/50 (raih 50 poin di bagian 02 untuk bonus).";
+
+        document.getElementById("passBadge").classList.toggle("show", app.claimed);
+        document.getElementById("btnClaimPass").textContent = app.claimed ? "Tiket Diklaim" : "Klaim Tiket";
+
+        renderPhotos();
+        renderCandles();
+        renderWishes();
+      }
+
+      function startYt() {
+        app.playing = true;
+        document.getElementById("btnAudioToggle").textContent = "Jeda";
+        document.getElementById("audioState").textContent = "Memutar dari YouTube...";
+        document.getElementById("ytPlayer").src = "https://www.youtube.com/embed/Qqj3cjw5uGo?autoplay=1&enablejsapi=1&rel=0";
+      }
+
+      function stopYt() {
+        app.playing = false;
+        document.getElementById("btnAudioToggle").textContent = "Putar";
+        document.getElementById("audioState").textContent = "Dijeda";
+        const f = document.getElementById("ytPlayer");
+        if (f && f.contentWindow) {
+          f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
+        }
+      }
+
+      function openSplashAndEnter(withMusic) {
+        const gift = document.getElementById("splashGift");
+        gift.classList.add("opened");
+        launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.35, 110);
+        setTimeout(() => {
+          document.getElementById("splashScreen").style.display = "none";
+          if (withMusic) {
+            startYt();
+          } else {
+            stopYt();
+            document.getElementById("audioState").textContent = "Tanpa lagu";
+          }
+        }, 420);
+      }
+
+      document.getElementById("splashGift").onclick = () => openSplashAndEnter(true);
+      document.getElementById("btnStartMusic").onclick = () => openSplashAndEnter(true);
+      document.getElementById("btnStartQuiet").onclick = () => openSplashAndEnter(false);
+
+      document.getElementById("btnConfetti").onclick = (ev) => {
+        launchConfetti(ev.clientX, ev.clientY, 85);
+      };
+
+      document.getElementById("btnOpenSecretGift").onclick = (ev) => {
+        app.secretOpened = !app.secretOpened;
+        const box = document.getElementById("secretRevealBox");
+        box.classList.toggle("open", app.secretOpened);
+        document.getElementById("btnOpenSecretGift").textContent = app.secretOpened ? "Tutup Kado" : "Buka Kotak Kado";
+        if (app.secretOpened) {
+          launchConfetti(ev.clientX, ev.clientY, 80);
+        }
+      };
+
+      document.getElementById("btnAudioToggle").onclick = () => {
+        if (app.playing) stopYt();
+        else startYt();
+      };
+
+      document.querySelectorAll(".index-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const targetId = btn.getAttribute("data-sec");
+          document.querySelectorAll(".index-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const sec = document.getElementById(targetId);
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      });
+
+      document.getElementById("btnClaimPass").onclick = (ev) => {
+        app.claimed = !app.claimed;
+        renderAll();
+        if (app.claimed) launchConfetti(ev.clientX, ev.clientY, 65);
+      };
+
+      document.getElementById("btnOpenDrawer").onclick = () => {
+        document.getElementById("fName").value = app.name;
+        document.getElementById("fEdition").value = app.edition;
+        document.getElementById("fDate").value = app.date;
+        document.getElementById("fSender").value = app.sender;
+        document.getElementById("fLetter").value = app.letter;
+        document.getElementById("fSecret").value = app.secretNote;
+        document.getElementById("fPass").value = app.pass;
+        for (let i = 0; i < 5; i++) {
+          document.getElementById("c" + i).value = app.photos[i].caption;
+        }
+        document.getElementById("drawer").classList.add("open");
+        document.getElementById("backdrop").classList.add("open");
+      };
+
+      const closeDrawer = () => {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("backdrop").classList.remove("open");
+      };
+      document.getElementById("btnCloseDrawer").onclick = closeDrawer;
+      document.getElementById("backdrop").onclick = closeDrawer;
+
+      document.getElementById("btnSaveDrawer").onclick = () => {
+        app.name = document.getElementById("fName").value.trim() || base.name;
+        app.edition = document.getElementById("fEdition").value.trim() || base.edition;
+        app.date = document.getElementById("fDate").value.trim() || base.date;
+        app.sender = document.getElementById("fSender").value.trim() || base.sender;
+        app.letter = document.getElementById("fLetter").value || base.letter;
+        app.secretNote = document.getElementById("fSecret").value || base.secretNote;
+        app.pass = document.getElementById("fPass").value.trim() || base.pass;
+        for (let i = 0; i < 5; i++) {
+          const cVal = document.getElementById("c" + i).value.trim();
+          if (cVal) app.photos[i].caption = cVal;
+        }
+        renderAll();
+        closeDrawer();
+      };
+
+      document.getElementById("wishForm").onsubmit = (e) => {
+        e.preventDefault();
+        const cat = document.getElementById("wCat").value;
+        const txt = document.getElementById("wInput").value.trim();
+        if (!txt) return;
+        app.wishes.unshift({ category: cat, text: txt });
+        document.getElementById("wInput").value = "";
+        renderAll();
+        launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.5, 45);
+      };
+
+      document.getElementById("btnCopyWish").onclick = async () => {
+        const text = app.wishes.map((w, i) => (i + 1) + ". [" + w.category + "] " + w.text).join("\n");
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          alert("Daftar wish berhasil disalin.");
+        } catch (err) {
+          prompt("Salin teks wish:", text);
+        }
+      };
+
+      document.getElementById("btnExportHtml").onclick = () => {
+        const clone = document.documentElement.cloneNode(true);
+        ["#drawer", "#backdrop", "#btnOpenDrawer", "#btnExportHtml"].forEach((sel) => {
+          const el = clone.querySelector(sel);
+          if (el) el.remove();
+        });
+        const dataTag = document.createElement("script");
+        dataTag.textContent = "window.__SAVED_PHOTOS__ = " + JSON.stringify(app.photos) + ";";
+        clone.querySelector("head").appendChild(dataTag);
+
+        const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "cosmic-rose-birthday-" + (app.name || "edition").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      let timerId = null;
+      let spawnerId = null;
+      let scoreNow = 0;
+      let timeNow = 20;
+
+      function clearRound() {
+        clearInterval(timerId);
+        clearInterval(spawnerId);
+        document.getElementById("gameBoard").innerHTML = "";
+        document.getElementById("btnPlayGame").disabled = false;
+      }
+
+      function spawnOrb() {
+        const board = document.getElementById("gameBoard");
+        const orb = document.createElement("button");
+        orb.type = "button";
+        const rare = Math.random() < 0.3;
+        orb.className = "target-orb" + (rare ? " rare" : "");
+        orb.textContent = rare ? "🎁" : "✦";
+        const w = board.clientWidth || 300;
+        const h = board.clientHeight || 300;
+        let x = Math.random() * (w - 60) + 30;
+        let y = -20;
+        const vy = rare ? 2.4 + Math.random() * 1.1 : 1.7 + Math.random() * 1.0;
+        const pts = rare ? 25 : 10;
+        orb.style.left = x + "px";
+        orb.style.top = y + "px";
+        orb.onclick = (ev) => {
+          ev.stopPropagation();
+          scoreNow += pts;
+          document.getElementById("gScore").textContent = String(scoreNow);
+          emitCursorSparks(ev.clientX, ev.clientY, true);
+          orb.remove();
+        };
+        board.appendChild(orb);
+        const step = setInterval(() => {
+          y += vy;
+          orb.style.top = y + "px";
+          if (y > h + 30) {
+            clearInterval(step);
+            orb.remove();
+          }
+        }, 16);
+      }
+
+      document.getElementById("btnPlayGame").onclick = () => {
+        clearRound();
+        scoreNow = 0;
+        timeNow = 20;
+        document.getElementById("btnPlayGame").disabled = true;
+        document.getElementById("gScore").textContent = "0";
+        document.getElementById("gTime").textContent = "20s";
+        document.getElementById("gStatus").textContent = "Tangkap bintang & kadonya sebelum jatuh!";
+        spawnOrb();
+        spawnerId = setInterval(spawnOrb, 680);
+        timerId = setInterval(() => {
+          timeNow -= 1;
+          document.getElementById("gTime").textContent = timeNow + "s";
+          if (timeNow <= 0) {
+            clearRound();
+            if (scoreNow > app.bestScore) app.bestScore = scoreNow;
+            if (scoreNow >= 50) {
+              launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 90);
+              document.getElementById("gStatus").textContent = "Selesai — skor " + scoreNow + ", bonus tiket terbuka!";
+            } else {
+              document.getElementById("gStatus").textContent = "Selesai — skor " + scoreNow + ", coba lagi untuk mencapai 50 poin.";
+            }
+            renderAll();
+          }
+        }, 1000);
+      };
+
+      window.addEventListener("mousemove", (e) => {
+        ring.style.left = e.clientX + "px";
+        ring.style.top = e.clientY + "px";
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+        emitCursorSparks(e.clientX, e.clientY, false);
+
+        const px = (e.clientX / window.innerWidth - 0.5) * -10;
+        const py = (e.clientY / window.innerHeight - 0.5) * -10;
+        document.body.style.backgroundPosition = `left top, right top, center bottom, ${px}px ${py}px, ${px}px ${py}px, center`;
+      });
+
+      window.addEventListener("pointerdown", (e) => emitCursorSparks(e.clientX, e.clientY, true));
+
+      document.addEventListener("mouseover", (e) => {
+        if (e.target.closest("button, a, input, textarea, select, .photo-frame, .gift-stage")) {
+          document.body.classList.add("cursor-hover");
+        }
+      });
+
+      document.addEventListener("mouseout", (e) => {
+        if (e.target.closest("button, a, input, textarea, select, .photo-frame, .gift-stage")) {
+          document.body.classList.remove("cursor-hover");
+        }
+      });
+
+      function animateLoop() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        skyCtx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+          skyCtx.fillStyle = "rgba(" + s.tint + ", " + alpha.toFixed(2) + ")";
+          skyCtx.beginPath();
+          skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+
+        confCtx.clearRect(0, 0, w, h);
+
+        confettiPieces = confettiPieces.filter((c) => {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.14;
+          c.vx *= 0.99;
+          c.rot += c.vRot;
+          c.life -= c.decay;
+          if (c.life <= 0 || c.y > h + 30) return false;
+          confCtx.save();
+          confCtx.globalAlpha = Math.max(0, c.life);
+          confCtx.translate(c.x, c.y);
+          confCtx.rotate((c.rot * Math.PI) / 180);
+          confCtx.fillStyle = c.color;
+          confCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          confCtx.restore();
+          return true;
+        });
+
+        sparks = sparks.filter((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+          if (p.life <= 0) return false;
+          confCtx.globalAlpha = Math.max(0, p.life);
+          confCtx.fillStyle = p.color;
+          confCtx.beginPath();
+          confCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          confCtx.fill();
+          return true;
+        });
+
+        confCtx.globalAlpha = 1;
+        requestAnimationFrame(animateLoop);
+      }
+
+      window.addEventListener("resize", resizeCanvases);
+      resizeCanvases();
+      renderAll();
+      animateLoop();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syahneezha Putri Desfranza — Cybersecurity Portfolio</title>
+  <style>
+    :root {
+      --bg-base: #fbf6f8;
+      --bg-surface: rgba(255, 250, 252, 0.92);
+      --bg-elevated: #fffdfd;
+      --border-rose: rgba(196, 122, 148, 0.28);
+      --border-soft: rgba(168, 102, 126, 0.14);
+      --text-main: #2d1e24;
+      --text-muted: #6e5560;
+      --pink-primary: #c97393;
+      --pink-deep: #9e4b6b;
+      --pink-blush: #f6dce6;
+      --champagne: #c89d7c;
+      --motif-line: rgba(201, 115, 147, 0.06);
+      --shadow-card: 0 18px 45px rgba(138, 72, 98, 0.08);
+    }
+
+    body.dark-rose {
+      --bg-base: #150e12;
+      --bg-surface: rgba(31, 20, 26, 0.9);
+      --bg-elevated: #24161e;
+      --border-rose: rgba(242, 178, 202, 0.28);
+      --border-soft: rgba(242, 178, 202, 0.12);
+      --text-main: #f9eef2;
+      --text-muted: #c7aeb8;
+      --pink-primary: #eba3be;
+      --pink-deep: #f7c6d8;
+      --pink-blush: rgba(235, 163, 190, 0.14);
+      --champagne: #e3be9e;
+      --motif-line: rgba(242, 178, 202, 0.04);
+      --shadow-card: 0 22px 55px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(235, 163, 190, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(227, 190, 158, 0.18), transparent 42%),
+        repeating-linear-gradient(
+          45deg,
+          var(--motif-line) 0px,
+          var(--motif-line) 1px,
+          transparent 1px,
+          transparent 26px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          var(--motif-line) 0px,
+          var(--motif-line) 1px,
+          transparent 1px,
+          transparent 26px
+        );
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      cursor: none;
+    }
+
+    @media (hover: none) {
+      body { cursor: auto; }
+      #cursorRing, #cursorDot, #petalCanvas { display: none !important; }
+    }
+
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    #cursorRing {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-primary);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 70;
+      transition: width 0.18s ease, height 0.18s ease, background 0.18s ease;
+      box-shadow: 0 0 16px rgba(201, 115, 147, 0.25);
+    }
+
+    #cursorDot {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--champagne);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 71;
+    }
+
+    body.cursor-active #cursorRing {
+      width: 48px;
+      height: 48px;
+      background: rgba(201, 115, 147, 0.12);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 26px 20px 90px;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rose);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-brand {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--pink-deep);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--pink-blush);
+      color: var(--pink-deep);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-rose {
+      background: var(--pink-primary);
+      color: #ffffff;
+    }
+
+    body.dark-rose .btn-rose {
+      color: #1b0f14;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-soft {
+      background: var(--pink-blush);
+      color: var(--pink-deep);
+      border-color: var(--border-rose);
+    }
+
+    .btn-soft:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Section & Reveal Animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rose);
+      border-radius: 26px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      background: var(--pink-blush);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      line-height: 1.14;
+      margin-bottom: 14px;
+    }
+
+    .hero-title em {
+      color: var(--pink-primary);
+      font-style: italic;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.78;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .profile-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-rose);
+      border-radius: 22px;
+      padding: 22px 20px;
+    }
+
+    .profile-row {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.86rem;
+    }
+
+    .profile-row:last-child { border-bottom: none; }
+
+    .profile-row small {
+      display: block;
+      font-family: Consolas, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink-primary);
+      margin-bottom: 3px;
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .sec-header h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    }
+
+    .sec-header h2 em {
+      color: var(--pink-primary);
+      font-style: italic;
+    }
+
+    .sec-code {
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--pink-primary);
+      letter-spacing: 0.14em;
+    }
+
+    /* Filter Pills & Skills Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border-color: var(--border-soft);
+      padding: 7px 14px;
+      font-size: 0.8rem;
+    }
+
+    .filter-pill.active {
+      background: var(--pink-blush);
+      color: var(--pink-deep);
+      border-color: var(--border-rose);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-rose);
+    }
+
+    .skill-card h3 {
+      font-size: 0.92rem;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pink-blush);
+      color: var(--text-main);
+    }
+
+    /* Experience Cards */
+    .exp-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .exp-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      transition: border-color 0.22s ease;
+    }
+
+    .exp-card:hover {
+      border-color: var(--border-rose);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .exp-year {
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--pink-deep);
+      background: var(--pink-blush);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exp-org {
+      font-size: 0.84rem;
+      color: var(--pink-primary);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .exp-bullets {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.68;
+    }
+
+    .exp-bullets li { margin-bottom: 4px; }
+
+    /* Two Column Certs & Org */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .mini-item {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .mini-item strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+
+    .mini-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Security Readiness / Quick Contact Box */
+    .contact-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--pink-blush), rgba(200, 157, 124, 0.16));
+      border: 1px solid var(--border-rose);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="petalCanvas"></canvas>
+  <div id="cursorRing"></div>
+  <div id="cursorDot"></div>
+
+  <div class="container">
+    <header class="navbar">
+      <div class="nav-brand">Syahneezha.sec</div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+        <button type="button" id="btnThemeMode" class="btn-soft" style="padding:7px 14px; font-size:0.78rem;">Velvet Dark</button>
+      </nav>
+    </header>
+
+    <!-- HERO / ABOUT -->
+    <section class="section-card" id="about">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Cybersecurity Engineering &bull; Batam</div>
+          <h1 class="hero-title">Syahneezha Putri <em>Desfranza</em></h1>
+          <p class="hero-summary">
+            Cybersecurity Engineering student at Politeknik Negeri Batam with hands-on project experience in black-box penetration testing, reconnaissance and OSINT, red teaming, and network security. Currently leading a five-member team on a client-approved penetration test following PTES methodology, alongside SIEM implementation, network defense, and mobile application security.
+          </p>
+          <div class="hero-actions">
+            <a href="#experience" style="text-decoration:none;"><button type="button" class="btn-rose">Explore PBL Projects</button></a>
+            <button type="button" id="btnCopyEmail" class="btn-soft">Copy Email</button>
+          </div>
+        </div>
+
+        <aside class="profile-box">
+          <div class="profile-row">
+            <small>Education</small>
+            <strong>Politeknik Negeri Batam</strong><br />
+            <span style="color:var(--text-muted);">Rekayasa Keamanan Siber &bull; GPA 3.83 / 4.00</span>
+          </div>
+          <div class="profile-row">
+            <small>Primary Focus</small>
+            <span>Penetration Testing (PTES), Red Teaming, SIEM &amp; Mobile App Security</span>
+          </div>
+          <div class="profile-row">
+            <small>Leadership</small>
+            <span>Team Leader PBL SIMP3M &amp; Ex-Head of InfoComm PCLabs</span>
+          </div>
+          <div class="profile-row">
+            <small>Location</small>
+            <span>Batam, Kepulauan Riau, Indonesia</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section-card" id="skills">
+      <div class="sec-header">
+        <h2>Technical <em>Arsenal</em></h2>
+        <span class="sec-code">01 // CAPABILITIES</span>
+      </div>
+
+      <div class="filter-bar" id="skillFilters">
+        <button type="button" class="filter-pill active" data-cat="all">All Domains</button>
+        <button type="button" class="filter-pill" data-cat="offensive">Offensive &amp; Recon</button>
+        <button type="button" class="filter-pill" data-cat="defense">Network &amp; SIEM</button>
+        <button type="button" class="filter-pill" data-cat="mobile">Mobile &amp; Forensics</button>
+        <button type="button" class="filter-pill" data-cat="devsecops">DevSecOps &amp; Reporting</button>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- PROJECT-BASED LEARNING & EXPERIENCE -->
+    <section class="section-card" id="experience">
+      <div class="sec-header">
+        <h2>Project &amp; Engineering <em>Experience</em></h2>
+        <span class="sec-code">02 // TRACK RECORD</span>
+      </div>
+      <div class="exp-list" id="expList"></div>
+    </section>
+
+    <!-- CERTIFICATIONS & ORGANIZATIONS -->
+    <section class="section-card" id="credentials">
+      <div class="sec-header">
+        <h2>Certifications &amp; <em>Community</em></h2>
+        <span class="sec-code">03 // CREDENTIALS</span>
+      </div>
+      <div class="dual-grid">
+        <div>
+          <h3 style="font-size:0.95rem; color:var(--pink-deep); margin-bottom:12px;">Verified Certifications</h3>
+          <div id="certList"></div>
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem; color:var(--pink-deep); margin-bottom:12px;">Organizational &amp; CTF Roles</h3>
+          <div id="orgList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section-card" id="contact">
+      <div class="contact-banner">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Open For Collaboration &amp; Internships</div>
+          <h3 style="font-family:Georgia,serif; font-weight:normal; font-size:1.5rem; margin-bottom:4px;">Let's connect securely.</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem;">neezha.putri123@gmail.com &bull; +62 882-7932-0730 &bull; Batam, Indonesia</p>
+        </div>
+        <div class="hero-actions">
+          <a href="mailto:neezha.putri123@gmail.com" style="text-decoration:none;"><button type="button" class="btn-rose">Send Email</button></a>
+          <button type="button" id="btnCopyPhone" class="btn-soft">Copy Phone</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Crafted for Syahneezha Putri Desfranza &bull; Cybersecurity Engineering Portfolio
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const skillDomains = [
+        {
+          cat: "offensive",
+          title: "Reconnaissance & OSINT",
+          items: ["Nmap", "OSINT (Maigret)", "Attack Surface Enumeration"]
+        },
+        {
+          cat: "offensive",
+          title: "Offensive Security",
+          items: ["Black-Box Penetration Testing", "Python Scripting", "CTF Challenge Design"]
+        },
+        {
+          cat: "devsecops",
+          title: "Security Reporting & Frameworks",
+          items: ["Security Assessment Reporting", "MITRE ATT&CK Mapping", "PTES Methodology", "Rules of Engagement (RoE)"]
+        },
+        {
+          cat: "mobile",
+          title: "Mobile & App Security",
+          items: ["APK Static Analysis (Jadx-GUI)", "Flutter/Dart AOT Reverse Engineering (AOTopsy)", "Dynamic Instrumentation (Frida)"]
+        },
+        {
+          cat: "defense",
+          title: "Network Security",
+          items: ["OPNsense Firewall", "Suricata (IDS/IPS)", "WireGuard / Tailscale VPN", "Network Segmentation", "Wireshark", "Authelia (SSO)"]
+        },
+        {
+          cat: "defense",
+          title: "SIEM & Monitoring",
+          items: ["SIEM Deployment", "Wazuh Agent Log Collection", "Suricata Alert Correlation"]
+        },
+        {
+          cat: "mobile",
+          title: "Digital Forensics",
+          items: ["Tableau Forensic Imaging", "FTK Imager", "R-Drive Image"]
+        },
+        {
+          cat: "devsecops",
+          title: "DevSecOps",
+          items: ["Podman", "Red Hat OpenShift", "CI/CD (GitHub Actions)"]
+        }
+      ];
+
+      const experiences = [
+        {
+          role: "Team Leader — Penetration Testing PBL SIMP3M",
+          org: "Politeknik Negeri Batam",
+          year: "2026",
+          points: [
+            "Led a five-member team conducting a client-approved black-box penetration test on an internal research management platform.",
+            "Coordinated task allocation across penetration testing phases and contributed to Rules of Engagement (RoE) and PTES test planning.",
+            "Coordinated review and prioritization of security findings based on remediation feasibility for client reporting."
+          ]
+        },
+        {
+          role: "Security Engineer — PBL Network Security, SSO & Red Team",
+          org: "Politeknik Negeri Batam",
+          year: "2025 – 2026",
+          points: [
+            "Configured OPNsense firewall with Suricata IDS/IPS for network-level security hardening.",
+            "Implemented Tailscale (WireGuard-based) VPN and deployed Authelia for Single Sign-On (SSO) centralized authentication.",
+            "Conducted red team reconnaissance with Nmap, built custom Python exploitation scripts, and mapped TTPs to MITRE ATT&CK."
+          ]
+        },
+        {
+          role: "Security Analyst — PBL SIEM Implementation",
+          org: "Politeknik Negeri Batam",
+          year: "2025",
+          points: [
+            "Implemented and managed network components supporting SIEM infrastructure.",
+            "Configured Wazuh Agent log collection to forward Suricata events for analysis and alert generation."
+          ]
+        },
+        {
+          role: "Backend / Database Developer — PBL Purplelink Simulator",
+          org: "Politeknik Negeri Batam",
+          year: "2024 – 2025",
+          points: [
+            "Developed backend logic and database structures for a real-time chat application supporting two-way messaging and notifications."
+          ]
+        },
+        {
+          role: "Front-End Developer — PBL Cryptography Project",
+          org: "Politeknik Negeri Batam",
+          year: "2024",
+          points: [
+            "Developed the front-end interface for an application focused on applied cryptography."
+          ]
+        }
+      ];
+
+      const certifications = [
+        { title: "CCNA: Introduction to Networks (NP001-CCNA)", issuer: "Cisco Networking Academy • 2026" },
+        { title: "Red Hat OpenShift Development I: Containers with Podman (DO188)", issuer: "Red Hat • 2026" },
+        { title: "Cyber Threat Management", issuer: "Cisco Networking Academy • 2025" },
+        { title: "Junior Cybersecurity Analyst Career Path", issuer: "Cisco Networking Academy • 2025" }
+      ];
+
+      const organizations = [
+        { title: "Head of Information & Communication Division", issuer: "PCLabs Center of Excellence • Feb 2025 – Feb 2026 (CTF Challenge Design)" },
+        { title: "Participant, NetAcad Coursework", issuer: "Netriders Polibatam • 2025" },
+        { title: "Health and Safety Committee (PIC Divisi Siaga)", issuer: "HMTI Fair, Politeknik Negeri Batam • 2024" }
+      ];
+
+      function renderSkills(filter) {
+        const grid = document.getElementById("skillsGrid");
+        grid.innerHTML = "";
+        skillDomains
+          .filter((d) => filter === "all" || d.cat === filter)
+          .forEach((d) => {
+            const card = document.createElement("div");
+            card.className = "skill-card";
+            const tags = d.items.map((t) => '<span class="tag">' + t + "</span>").join("");
+            card.innerHTML = "<h3>" + d.title + '</h3><div class="tag-wrap">' + tags + "</div>";
+            grid.appendChild(card);
+          });
+      }
+
+      function renderExperiences() {
+        const list = document.getElementById("expList");
+        list.innerHTML = "";
+        experiences.forEach((e) => {
+          const card = document.createElement("div");
+          card.className = "exp-card";
+          const bullets = e.points.map((p) => "<li>" + p + "</li>").join("");
+          card.innerHTML =
+            '<div class="exp-top"><span class="exp-role">' + e.role + '</span><span class="exp-year">' + e.year + "</span></div>" +
+            '<div class="exp-org">' + e.org + "</div>" +
+            '<ul class="exp-bullets">' + bullets + "</ul>";
+          list.appendChild(card);
+        });
+      }
+
+      function renderCredentials() {
+        const cEl = document.getElementById("certList");
+        const oEl = document.getElementById("orgList");
+        cEl.innerHTML = certifications
+          .map((c) => '<div class="mini-item"><strong>' + c.title + "</strong><span>" + c.issuer + "</span></div>")
+          .join("");
+        oEl.innerHTML = organizations
+          .map((o) => '<div class="mini-item"><strong>' + o.title + "</strong><span>" + o.issuer + "</span></div>")
+          .join("");
+      }
+
+      document.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSkills(btn.getAttribute("data-cat"));
+        };
+      });
+
+      document.getElementById("btnThemeMode").onclick = () => {
+        const isDark = document.body.classList.toggle("dark-rose");
+        document.getElementById("btnThemeMode").textContent = isDark ? "Blush Light" : "Velvet Dark";
+      };
+
+      document.getElementById("btnCopyEmail").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText("neezha.putri123@gmail.com");
+          document.getElementById("btnCopyEmail").textContent = "Email Copied!";
+          setTimeout(() => { document.getElementById("btnCopyEmail").textContent = "Copy Email"; }, 1800);
+        } catch (err) {}
+      };
+
+      document.getElementById("btnCopyPhone").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText("+62 882-7932-0730");
+          document.getElementById("btnCopyPhone").textContent = "Phone Copied!";
+          setTimeout(() => { document.getElementById("btnCopyPhone").textContent = "Copy Phone"; }, 1800);
+        } catch (err) {}
+      };
+
+      // Custom Rose-Gold Cursor & Background Parallax
+      const canvas = document.getElementById("petalCanvas");
+      const ctx = canvas.getContext("2d");
+      const ring = document.getElementById("cursorRing");
+      const dot = document.getElementById("cursorDot");
+      let particles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnSpark(x, y, burst) {
+        const count = burst ? 10 : 2;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = burst ? Math.random() * 2 + 0.5 : Math.random() * 0.7 + 0.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.2,
+            life: 1,
+            decay: burst ? 0.03 : 0.038,
+            r: Math.random() * 2.5 + 1.1,
+            color: Math.random() > 0.4 ? "#e89bb7" : "#d8ad88"
+          });
+        }
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        ring.style.left = e.clientX + "px";
+        ring.style.top = e.clientY + "px";
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+        spawnSpark(e.clientX, e.clientY, false);
+
+        const px = (e.clientX / window.innerWidth - 0.5) * -10;
+        const py = (e.clientY / window.innerHeight - 0.5) * -10;
+        document.body.style.backgroundPosition = `left top, right top, ${px}px ${py}px, ${px}px ${py}px`;
+      });
+
+      window.addEventListener("pointerdown", (e) => spawnSpark(e.clientX, e.clientY, true));
+
+      document.addEventListener("mouseover", (e) => {
+        if (e.target.closest("button, a, .skill-card, .exp-card")) {
+          document.body.classList.add("cursor-active");
+        }
+      });
+
+      document.addEventListener("mouseout", (e) => {
+        if (e.target.closest("button, a, .skill-card, .exp-card")) {
+          document.body.classList.remove("cursor-active");
+        }
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles = particles.filter((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+          if (p.life <= 0) return false;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          return true;
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      renderSkills("all");
+      renderExperiences();
+      renderCredentials();
+      animate();
+    })();
+  </script>
+</body>
+</html>
